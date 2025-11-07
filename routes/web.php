@@ -1,13 +1,15 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PasswordResetController;
+use App\Http\Controllers\Student\CourseController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Admin\CourseController as AdminCourseController;
 use App\Http\Controllers\Teacher\CourseController as TeacherCourseController;
-use App\Http\Controllers\Student\CourseController;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Teacher\SiswaController as TeacherSiswaController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -47,10 +49,10 @@ Route::middleware('auth')->group(function () {
     // Admin Routes
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'adminDashboard'])->name('dashboard');
-        
+
         // User Management
         Route::resource('users', AdminUserController::class)->except(['show', 'create']);
-        
+
         // Course Management
         Route::resource('courses', AdminCourseController::class);
     });
@@ -67,18 +69,23 @@ Route::middleware('auth')->group(function () {
     Route::put('/courses/{course}', [TeacherCourseController::class, 'update'])->name('courses.update');
 
 
-        
+
         // Add more teacher routes here
         // Route::resource('courses', TeacherCourseController::class);
         // Route::resource('courses.materials', MaterialController::class);
         // Route::resource('courses.quizzes', QuizController::class);
+
+        //Teacher kelola siswa berdasarkan course
+    Route::get('/siswa', [TeacherSiswaController::class, 'index'])->name('listSiswa');
+    Route::get('/siswa/{id}', [TeacherSiswaController::class, 'show'])->name('showSiswa');
+
     });
 
     // Student Routes
     Route::middleware('role:student')->prefix('student')->name('student.')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'studentDashboard'])->name('dashboard');
         Route::get('/cari-kursus', [CourseController::class, 'search'])->name('courses.search');
-        
+
         // Add more student routes here
         // Route::get('/courses', [CourseController::class, 'index'])->name('courses.index');
         // Route::post('/courses/{course}/enroll', [EnrollmentController::class, 'store'])->name('courses.enroll');
