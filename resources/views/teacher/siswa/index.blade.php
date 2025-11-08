@@ -13,7 +13,7 @@
         <table border="1" cellpadding="8">
             <thead>
                 <tr>
-                    <th>No</th>
+                    <th>NO</th>
                     <th>Nama</th>
                     <th>Email</th>
                 </tr>
